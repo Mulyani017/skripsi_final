@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+
+# Model artifacts & generated results
+models/
+results_*/
+
+# Database
+*.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE / OS
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Logs
+*.log
