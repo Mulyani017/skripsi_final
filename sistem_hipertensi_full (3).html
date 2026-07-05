@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Prediksi Hipertensi</title>
+<style>
+
+  .btn-pdf-small {
+    padding: 4px 10px;
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-pdf-small:hover {
+    background: #b91c1c;
+    transform: scale(1.05);
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+:root{
+  --navy:#0d1b2e;--navy2:#142035;--navy3:#1a2d4a;
+  --accent:#2563eb;--accent2:#1d4ed8;--accent-light:#eff6ff;
+  --red:#ef4444;--red-bg:#fef2f2;--red-border:#fecaca;
+  --green:#22c55e;--green-bg:#f0fdf4;--green-border:#bbf7d0;
+  --amber:#f59e0b;--purple:#7c3aed;--purple-bg:#f5f3ff;
+  --text1:#0f172a;--text2:#475569;--text3:#94a3b8;
+  --border:#e2e8f0;--bg:#f1f5f9;--card:#ffffff;--sw:230px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text1);}
+
+/* LOGIN */
+.login-page{min-height:100vh;background:linear-gradient(135deg,#0d1b2e 0%,#1a3a6e 50%,#0d2340 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.lblob{position:absolute;border-radius:50%;background:rgba(37,99,235,.1);pointer-events:none;}
+.lcard{background:#fff;border-radius:24px;padding:42px 38px;width:420px;position:relative;z-index:1;box-shadow:0 32px 80px rgba(0,0,0,.3);}
+.llogo{text-align:center;margin-bottom:28px;}
+.licon{width:68px;height:68px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 14px;box-shadow:0 8px 24px rgba(37,99,235,.35);}
+.ltitle{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:var(--text1);}
+.lsub{font-size:12px;color:var(--text3);margin-top:4px;}
+.ldiv{border:none;border-top:1px solid var(--border);margin:20px 0;}
+.lhint{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:9px 13px;font-size:11.5px;color:#1d4ed8;margin-bottom:14px;}
+.lg{margin-bottom:14px;}
+.ll{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;display:block;}
+.li{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;color:var(--text1);background:#f8fafc;outline:none;font-family:'Inter',sans-serif;transition:border-color .15s;}
+.li:focus{border-color:var(--accent);}
+.lrole{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.lrole-btn{padding:10px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;background:#f8fafc;color:var(--text2);transition:all .15s;text-align:center;}
+.lrole-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.lbtn{width:100%;padding:13px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s;}
+.lbtn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,99,235,.35);}
+.lerr{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:9px 12px;font-size:12px;color:#dc2626;margin-bottom:12px;display:none;}
+.lfooter{text-align:center;font-size:10.5px;color:var(--text3);margin-top:16px;}
+
+/* LAYOUT */
+.app{display:flex;min-height:100vh;}
+.sidebar{width:var(--sw);background:var(--navy);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;}
+.sb-brand{padding:22px 18px 18px;border-bottom:1px solid rgba(255,255,255,.07);}
+.sb-icon{width:38px;height:38px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;}
+.sb-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;color:#fff;line-height:1.4;}
+.sb-sub{font-size:9.5px;color:rgba(255,255,255,.35);margin-top:2px;}
+.sb-nav{flex:1;padding:12px 10px;overflow-y:auto;}
+.sb-sec{font-size:8.5px;font-weight:700;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:1.2px;padding:0 8px;margin:14px 0 5px;}
+.si{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;transition:all .15s;margin-bottom:1px;}
+.si:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);}
+.si.active{background:var(--accent);color:#fff;}
+.si-ico{font-size:15px;flex-shrink:0;}
+.sb-foot{padding:12px 10px;border-top:1px solid rgba(255,255,255,.07);}
+.sb-user{display:flex;align-items:center;gap:9px;padding:8px;border-radius:8px;background:rgba(255,255,255,.06);margin-bottom:8px;}
+.sb-av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;}
+.sb-uname{font-size:11.5px;font-weight:600;color:#fff;}
+.sb-urole{font-size:9.5px;color:rgba(255,255,255,.35);}
+.btn-lo{width:100%;padding:8px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.2);border-radius:8px;color:#fca5a5;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-lo:hover{background:rgba(239,68,68,.22);}
+
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;}
+.topbar{height:56px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:50;}
+.tb-bc{font-size:12px;color:var(--text3);}
+.tb-bc b{color:var(--text1);}
+.tb-right{display:flex;align-items:center;gap:10px;}
+.badge-ok{padding:4px 10px;background:var(--green-bg);color:#15803d;border:1px solid var(--green-border);border-radius:999px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:5px;}
+.badge-ok::before{content:'';width:5px;height:5px;background:var(--green);border-radius:50%;}
+.role-badge{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;}
+.role-admin{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
+.role-user{background:var(--purple-bg);color:var(--purple);border:1px solid #ddd6fe;}
+.content{padding:24px;flex:1;}
+.pview{display:none;}
+.pview.active{display:block;}
+.page-hdr{margin-bottom:20px;}
+.page-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--text1);display:flex;align-items:center;gap:10px;}
+.pti{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.pti-blue{background:var(--accent-light);}
+.pti-red{background:#fef2f2;}
+.pti-green{background:var(--green-bg);}
+.pti-purple{background:var(--purple-bg);}
+.pti-amber{background:#fffbeb;}
+.page-sub{font-size:12.5px;color:var(--text2);margin-top:4px;}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;}
+.ctitle{font-size:12.5px;font-weight:700;color:var(--text1);display:flex;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.cti{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+
+/* METRICS */
+.metrics-row{display:grid;gap:14px;margin-bottom:20px;}
+.metrics-4{grid-template-columns:repeat(4,1fr);}
+.metrics-3{grid-template-columns:repeat(3,1fr);}
+.metrics-2{grid-template-columns:repeat(2,1fr);}
+.mc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 16px;transition:transform .15s;}
+.mc:hover{transform:translateY(-2px);}
+.mc-ico{font-size:22px;margin-bottom:8px;}
+.mc-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;}
+.mc-lbl{font-size:11px;color:var(--text3);margin-top:3px;font-weight:500;}
+
+/* WELCOME */
+.welcome{background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:14px;padding:20px 22px;color:#fff;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;}
+.wb-h{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px;}
+.wb-p{font-size:12px;color:rgba(255,255,255,.55);}
+.wb-badge{padding:6px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:11px;color:rgba(255,255,255,.8);}
+
+/* MENU GRID */
+.menu-grid{display:grid;gap:12px;margin-bottom:20px;}
+.mg-6{grid-template-columns:repeat(3,1fr);}
+.mg-3{grid-template-columns:repeat(3,1fr);}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:all .15s;}
+.mcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(37,99,235,.1);}
+.mcard-ico{font-size:24px;margin-bottom:8px;}
+.mcard-title{font-size:12px;font-weight:700;color:var(--text1);}
+.mcard-sub{font-size:10.5px;color:var(--text3);margin-top:3px;}
+
+/* FORM */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.flbl{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;}
+.finput{padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;color:var(--text1);background:#f8fafc;outline:none;transition:border-color .15s;font-family:'Inter',sans-serif;}
+.finput:focus{border-color:var(--accent);}
+.fsel{padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;color:var(--text1);background:#f8fafc;cursor:pointer;outline:none;font-family:'Inter',sans-serif;}
+.iunit{position:relative;}
+.iunit .finput{padding-right:48px;}
+.ubadge{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:9.5px;font-weight:700;color:var(--text3);background:var(--border);padding:2px 5px;border-radius:4px;}
+.bmi-box{background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;}
+.bmi-title{font-size:10.5px;font-weight:700;color:#1d4ed8;margin-bottom:7px;}
+.bmi-r{display:flex;justify-content:space-between;font-size:11px;padding:2px 0;}
+.btn-predict{width:100%;padding:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-predict:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(37,99,235,.35);}
+
+/* RESULT */
+.res-h{background:linear-gradient(135deg,#fef2f2,#fff5f5);border:1.5px solid #fecaca;border-radius:14px;padding:22px;text-align:center;}
+.res-n{background:linear-gradient(135deg,#f0fdf4,#f7fff9);border:1.5px solid #bbf7d0;border-radius:14px;padding:22px;text-align:center;}
+.res-badge-r{display:inline-flex;align-items:center;gap:8px;background:#ef4444;color:#fff;padding:8px 22px;border-radius:999px;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;margin-bottom:10px;}
+.res-badge-g{display:inline-flex;align-items:center;gap:8px;background:#22c55e;color:#fff;padding:8px 22px;border-radius:999px;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;margin-bottom:10px;}
+.res-prob{font-size:13px;color:var(--text2);margin-bottom:14px;}
+.res-prob strong{font-size:15px;color:var(--text1);}
+.res-rec{background:rgba(255,255,255,.75);border-radius:9px;padding:11px 14px;font-size:12px;color:var(--text2);text-align:left;line-height:1.8;}
+.res-rec b{display:block;color:var(--text1);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.res-dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;}
+.rdi{background:rgba(255,255,255,.75);border-radius:9px;padding:9px 11px;}
+.rdil{font-size:9.5px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;}
+.rdiv{font-size:12.5px;font-weight:700;color:var(--text1);margin-top:2px;}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;}
+table.dt{width:100%;border-collapse:collapse;font-size:11.5px;}
+table.dt th{background:#f8fafc;border-bottom:2px solid var(--border);padding:9px 10px;text-align:left;font-weight:700;color:var(--text2);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
+table.dt td{border-bottom:1px solid var(--border);padding:9px 10px;color:var(--text1);}
+table.dt tr:last-child td{border-bottom:none;}
+table.dt tr:hover td{background:#f8fafc;}
+.pill-r{display:inline-flex;padding:2px 9px;background:#fef2f2;color:#dc2626;border-radius:999px;font-size:10px;font-weight:700;}
+.pill-g{display:inline-flex;padding:2px 9px;background:#f0fdf4;color:#15803d;border-radius:999px;font-size:10px;font-weight:700;}
+.pill-b{display:inline-flex;padding:2px 9px;background:#eff6ff;color:#2563eb;border-radius:999px;font-size:10px;font-weight:700;}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+.filter-btns{display:flex;gap:8px;}
+.filter-btn{padding:5px 14px;border:1.5px solid var(--border);border-radius:999px;font-size:11.5px;font-weight:600;cursor:pointer;background:var(--card);color:var(--text2);transition:all .15s;}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-pdf{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#dc2626;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;}
+.btn-pdf:hover{background:#b91c1c;}
+
+/* INFO LIST */
+.info-list{list-style:none;}
+.info-list li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:12.5px;}
+.info-list li:last-child{border-bottom:none;}
+.info-list .k{color:var(--text2);}
+.info-list .v{font-weight:600;text-align:right;}
+
+/* KELOLA AKUN */
+.btn-add{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;margin-bottom:16px;}
+.btn-edit{padding:3px 10px;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;margin-right:4px;}
+.btn-del{padding:3px 10px;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;}
+
+/* PASSWORD */
+.btn-save{padding:10px 22px;background:var(--accent);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;margin-top:14px;}
+.success-msg{background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px;padding:9px 12px;font-size:12px;color:#15803d;display:none;margin-top:10px;}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(13,27,46,.65);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:200;}
+.modal.show{display:flex;}
+.mbox{background:var(--card);border-radius:18px;padding:30px 26px;width:300px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.2);}
+.mico{font-size:36px;margin-bottom:10px;}
+.mtitle{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--text1);margin-bottom:7px;}
+.mdesc{font-size:12.5px;color:var(--text2);line-height:1.6;margin-bottom:20px;}
+.mbtns{display:flex;gap:10px;}
+.mbtn-c{flex:1;padding:9px;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--text2);}
+.mbtn-lo{flex:1;padding:9px;background:var(--red);border:none;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;color:#fff;}
+
+/* ADD USER MODAL */
+.modal-form .mbox{width:360px;text-align:left;}
+.modal-form .mtitle{text-align:center;}
+.mform-g{margin-bottom:12px;}
+.mform-l{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block;}
+.mform-i{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;background:#f8fafc;outline:none;font-family:'Inter',sans-serif;}
+.mform-i:focus{border-color:var(--accent);}
+.mform-btns{display:flex;gap:10px;margin-top:4px;}
+.mform-cancel{flex:1;padding:9px;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--text2);}
+.mform-save{flex:1;padding:9px;background:var(--accent);border:none;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;color:#fff;}
+
+/* TOAST */
+.toast{position:fixed;top:18px;right:18px;background:var(--navy);color:#fff;padding:11px 16px;border-radius:11px;font-size:12.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:300;transform:translateX(120%);transition:transform .3s;}
+.toast.show{transform:translateX(0);}
+.footer{padding:14px 24px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center;background:var(--card);}
+
+.btn-pdf-small {
+    padding: 4px 10px;
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-pdf-small:hover {
+    background: #b91c1c;
+    transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<!-- ════ LOGIN ════ -->
+<div class="login-page" id="loginPage">
+  <div class="lblob" style="width:500px;height:500px;top:-200px;left:-180px;"></div>
+  <div class="lblob" style="width:350px;height:350px;bottom:-100px;right:-80px;"></div>
+  <div class="lcard">
+    <div class="llogo">
+      <div class="licon">🩺</div>
+      <div class="ltitle">Sistem Prediksi Hipertensi</div>
+      <div class="lsub">Politeknik Negeri Lhokseumawe · ANN / MLP</div>
+    </div>
+    <hr class="ldiv">
+    <div class="lerr" id="loginErr">⚠️ Username atau password salah!</div>
+    <div class="lhint">💡 Admin: <b>admin / admin123</b> &nbsp;|&nbsp; User: <b>user / user123</b></div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Login sebagai</div>
+      <div class="lrole">
+        <div class="lrole-btn active" id="role-admin" onclick="setRole('admin')">👨‍💼 Admin</div>
+        <div class="lrole-btn" id="role-user" onclick="setRole('user')">👤 User</div>
+      </div>
+    </div>
+    <div class="lg"><label class="ll">Username</label><input class="li" id="uIn" type="text" value="admin"></div>
+    <div class="lg"><label class="ll">Password</label><input class="li" id="pIn" type="password" value="admin123"></div>
+    <button class="lbtn" onclick="doLogin()">🔐 Masuk ke Sistem</button>
+    <div class="lfooter">© 2026 · Mulyani (2022573010026) · Hanya untuk pengguna yang berwenang</div>
+  </div>
+</div>
+
+<!-- ════ MAIN APP ════ -->
+<div class="app" id="mainApp" style="display:none;">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-icon">🩺</div>
+      <div class="sb-name">Sistem Prediksi<br>Hipertensi</div>
+      <div class="sb-sub">ANN · MLP · PNL 2026</div>
+    </div>
+    <div class="sb-nav" id="sidebarNav"></div>
+    <div class="sb-foot">
+      <div class="sb-user">
+        <div class="sb-av" id="sbAv" style="background:#2563eb;">AD</div>
+        <div><div class="sb-uname" id="sbName">Admin</div><div class="sb-urole" id="sbRole">Administrator</div></div>
+      </div>
+      <button class="btn-lo" onclick="document.getElementById('loModal').classList.add('show')">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-bc">Sistem Prediksi Hipertensi › <b id="breadcrumb">Dashboard</b></div>
+      <div class="tb-right">
+        <span class="badge-ok">Model aktif</span>
+        <span class="role-badge" id="roleBadge">Admin</span>
+        <span style="font-size:11.5px;color:var(--text3);" id="tdate"></span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ADMIN ── -->
+      <div class="pview" id="page-dashboard-admin">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-blue">🏠</div> Dashboard Admin</div>
+          <div class="page-sub">Selamat datang! Kelola sistem prediksi hipertensi dari sini.</div>
+        </div>
+        <div class="welcome">
+          <div><div class="wb-h">Selamat datang, Admin! 👋</div><div class="wb-p">Sistem berjalan normal · Model ANN siap digunakan</div></div>
+          <div class="wb-badge">Akurasi: 98.49%</div>
+        </div>
+        <div class="metrics-row metrics-4">
+          <div class="mc"><div class="mc-ico">🎯</div><div class="mc-val" style="color:var(--accent);">98.49%</div><div class="mc-lbl">Akurasi Model</div></div>
+          <div class="mc"><div class="mc-ico">🔍</div><div class="mc-val" style="color:var(--purple);">99.30%</div><div class="mc-lbl">Presisi</div></div>
+          <div class="mc"><div class="mc-ico">📡</div><div class="mc-val" style="color:var(--amber);">98.60%</div><div class="mc-lbl">Recall</div></div>
+          <div class="mc"><div class="mc-ico">⚖️</div><div class="mc-val" style="color:var(--green);">98.95%</div><div class="mc-lbl">F1-Score</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--text1);">Menu Navigasi</div>
+        <div class="menu-grid mg-6">
+          <div class="mcard" onclick="goPage('prediksi-admin')"><div class="mcard-ico">📝</div><div class="mcard-title">Prediksi Hipertensi</div><div class="mcard-sub">Input data pasien</div></div>
+          <div class="mcard" onclick="goPage('riwayat-admin')"><div class="mcard-ico">📋</div><div class="mcard-title">Riwayat Prediksi</div><div class="mcard-sub">Semua data pasien</div></div>
+          <div class="mcard" onclick="goPage('statistik')"><div class="mcard-ico">📊</div><div class="mcard-title">Statistik</div><div class="mcard-sub">Grafik & ringkasan</div></div>
+          <div class="mcard" onclick="goPage('laporan')"><div class="mcard-ico">📄</div><div class="mcard-title">Laporan</div><div class="mcard-sub">Cetak PDF</div></div>
+          <div class="mcard" onclick="goPage('kelola-akun')"><div class="mcard-ico">👥</div><div class="mcard-title">Kelola Akun User</div><div class="mcard-sub">Tambah / hapus akun</div></div>
+          <div class="mcard" onclick="goPage('pengaturan')"><div class="mcard-ico">⚙️</div><div class="mcard-title">Pengaturan</div><div class="mcard-sub">Ganti password</div></div>
+        </div>
+      </div>
+
+      <!-- ── DASHBOARD USER ── -->
+      <div class="pview" id="page-dashboard-user">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-purple">🏠</div> Dashboard User</div>
+          <div class="page-sub">Selamat datang! Prediksi dan pantau kesehatan Anda di sini.</div>
+        </div>
+        <div class="welcome" style="background:linear-gradient(135deg,#4c1d95,#6d28d9);">
+          <div><div class="wb-h">Selamat datang, User! 👋</div><div class="wb-p">Anda dapat melakukan prediksi dan melihat riwayat prediksi diri sendiri.</div></div>
+          <div class="wb-badge">Akurasi: 98.49%</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--text1);">Menu Navigasi</div>
+        <div class="menu-grid mg-3">
+          <div class="mcard" onclick="goPage('prediksi-user')"><div class="mcard-ico">📝</div><div class="mcard-title">Prediksi Diri Sendiri</div><div class="mcard-sub">Input data kesehatan Anda</div></div>
+          <div class="mcard" onclick="goPage('riwayat-user')"><div class="mcard-ico">📋</div><div class="mcard-title">Riwayat Prediksi Saya</div><div class="mcard-sub">Data prediksi Anda</div></div>
+          <div class="mcard" onclick="goPage('pengaturan')"><div class="mcard-ico">⚙️</div><div class="mcard-title">Pengaturan</div><div class="mcard-sub">Ganti password</div></div>
+        </div>
+        <div class="card" style="margin-top:4px;">
+          <div class="ctitle"><div class="cti" style="background:#fef3c7;">ℹ️</div> Informasi Akses</div>
+          <p style="font-size:12.5px;color:var(--text2);line-height:1.7;">Sebagai <strong>User</strong>, Anda hanya dapat mengakses data prediksi diri sendiri. Anda tidak dapat melihat data pengguna lain, mencetak laporan, atau mengelola akun pengguna. Hubungi Admin jika memerlukan bantuan.</p>
+        </div>
+      </div>
+
+      <!-- ── PREDIKSI ADMIN ── -->
+      <div class="pview" id="page-prediksi-admin">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-blue">📝</div> Prediksi Hipertensi</div>
+          <div class="page-sub">Input data pasien untuk memprediksi risiko hipertensi menggunakan model ANN</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;">
+          <div class="card">
+            <div class="ctitle"><div class="cti" style="background:var(--accent-light);">👤</div> Data Pasien</div>
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Usia</label><div class="iunit">
+                <input class="finput" id="a-usia" type="number" placeholder="Masukkan usia"><span class="ubadge">thn</span></div></div>
+              <div class="fg"><label class="flbl">Jenis Kelamin</label>
+                <select class="fsel" id="a-jk"><option value="1">Laki-laki</option><option value="0">Perempuan</option></select></div>
+              <div class="fg"><label class="flbl">TD Sistolik</label><div class="iunit">
+                <input class="finput" id="a-sis" type="number" placeholder="Masukkan TD Sistolik"><span class="ubadge">mmHg</span></div></div>
+              <div class="fg"><label class="flbl">TD Diastolik</label><div class="iunit">
+                <input class="finput" id="a-dia" type="number" placeholder="Masukkan TD Diastolik"><span class="ubadge">mmHg</span></div></div>
+              <div class="fg"><label class="flbl">BMI</label><div class="iunit">
+                <input class="finput" id="a-bmi" type="number" step="0.1" placeholder="Masukkan BMI"><span class="ubadge">kg/m²</span></div></div>
+              <div class="fg"><label class="flbl">Kebiasaan Merokok</label><select class="fsel" id="a-rokok"><option value="0">Tidak Merokok</option><option value="1" selected>Merokok</option></select></div>
+            </div>
+            <button class="btn-predict" onclick="doPrediksi('admin')">🔮 PREDIKSI SEKARANG</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            
+            <div class="card">
+              <div class="ctitle"><div class="cti" style="background:var(--accent-light);">📊</div> Kategori BMI</div>
+              <div class="bmi-box">
+                <div class="bmi-title">📌 Panduan BMI</div>
+                <div class="bmi-r"><span>Kurus</span><span style="color:#3b82f6;">&lt; 18.5</span></div>
+                <div class="bmi-r"><span>Normal</span><span style="color:#22c55e;">18.5 – 24.9</span></div>
+                <div class="bmi-r"><span>Overweight</span><span style="color:#f59e0b;">25.0 – 29.9</span></div>
+                <div class="bmi-r"><span>Obesitas</span><span style="color:#ef4444;">≥ 30.0</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ctitle"><div class="cti" style="background:var(--accent-light);">⚙️</div> Info Model</div>
+              <ul class="info-list" style="font-size:12px;">
+                <li><span class="k">Metode</span><span class="v">ANN - MLP</span></li>
+                <li><span class="k">Arsitektur</span><span class="v">6→64→32→16→1</span></li>
+                <li><span class="k">Akurasi</span><span class="v" style="color:var(--green);">98.49%</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div id="result-admin" style="margin-top:18px;display:none;"></div>
+      </div>
+
+      <!-- ── PREDIKSI USER ── -->
+      <div class="pview" id="page-prediksi-user">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-purple">📝</div> Prediksi Diri Sendiri</div>
+          <div class="page-sub">Input data kesehatan Anda untuk memprediksi risiko hipertensi</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;">
+          <div class="card">
+            <div class="ctitle"><div class="cti" style="background:var(--purple-bg);">👤</div> Data Diri Anda</div>
+            <div class="fgrid">
+              <div class="fg"><label class="flbl">Usia</label><div class="iunit">
+                <input class="finput" id="u-usia" type="number" placeholder="Masukkan usia"><span class="ubadge">thn</span></div></div>
+              <div class="fg"><label class="flbl">Jenis Kelamin</label><select class="fsel" id="u-jk"><option value="1">Laki-laki</option><option value="0">Perempuan</option></select></div>
+              <div class="fg"><label class="flbl">TD Sistolik</label><div class="iunit">
+                <input class="finput" id="u-sis" type="number" placeholder="Masukkan TD Sistolik"><span class="ubadge">mmHg</span></div></div>
+              <div class="fg"><label class="flbl">TD Diastolik</label><div class="iunit">
+                <input class="finput" id="u-dia" type="number"placeholder="Masukkan TD Diastolik"><span class="ubadge">mmHg</span></div></div>
+              <div class="fg"><label class="flbl">BMI</label><div class="iunit">
+                <input class="finput" id="u-bmi" type="number" step="0.1" placeholder="Masukkan BMI"><span class="ubadge">kg/m²</span></div></div>
+              <div class="fg"><label class="flbl">Kebiasaan Merokok</label><select class="fsel" id="u-rokok"><option value="0" selected>Tidak Merokok</option><option value="1">Merokok</option></select></div>
+            </div>
+            <button class="btn-predict" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);" onclick="doPrediksi('user')">🔮 PREDIKSI SEKARANG</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <div class="ctitle"><div class="cti" style="background:var(--purple-bg);">📊</div> Kategori BMI</div>
+              <div class="bmi-box" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#ddd6fe;">
+                <div class="bmi-title" style="color:#6d28d9;">📌 Panduan BMI</div>
+                <div class="bmi-r"><span>Kurus</span><span style="color:#3b82f6;">&lt; 18.5</span></div>
+                <div class="bmi-r"><span>Normal</span><span style="color:#22c55e;">18.5 – 24.9</span></div>
+                <div class="bmi-r"><span>Overweight</span><span style="color:#f59e0b;">25.0 – 29.9</span></div>
+                <div class="bmi-r"><span>Obesitas</span><span style="color:#ef4444;">≥ 30.0</span></div>
+              </div>
+            </div>
+            <div class="card" style="background:#fef3c7;border-color:#fde68a;">
+              <div class="ctitle" style="border-color:#fde68a;"><div class="cti" style="background:#fffbeb;">⚠️</div> Catatan</div>
+              <p style="font-size:12px;color:#92400e;line-height:1.7;">Anda hanya dapat menginput data diri sendiri. Hasil prediksi ini hanya untuk referensi dan tidak menggantikan diagnosis dokter.</p>
+            </div>
+          </div>
+        </div>
+        <div id="result-user" style="margin-top:18px;display:none;"></div>
+      </div>
+
+      <!-- ── RIWAYAT ADMIN ── -->
+      <div class="pview" id="page-riwayat-admin">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-blue">📋</div> Riwayat Prediksi</div>
+          <div class="page-sub">Semua data pasien yang telah diprediksi · Admin dapat mencetak laporan PDF</div>
+        </div>
+        <div class="card">
+          <div class="filter-row">
+            <div class="filter-btns">
+              <button class="filter-btn active" onclick="filterTbl('ra','semua',this)">Semua</button>
+              <button class="filter-btn" onclick="filterTbl('ra','hipertensi',this)">HIPERTENSI</button>
+              <button class="filter-btn" onclick="filterTbl('ra','tidak',this)">TIDAK HIPERTENSI</button>
+            </div>
+           
+          </div>
+          <div class="tbl-wrap">
+            <table class="dt">
+              <thead><tr><th>No</th><th>Tanggal</th><th>Usia</th><th>JK</th><th>TD Sis.</th><th>TD Dia.</th><th>BMI</th><th>Merokok</th><th>Hasil</th><th>Probabilitas</th></tr></thead>
+              <tbody id="tbody-ra"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RIWAYAT USER ── -->
+      <div class="pview" id="page-riwayat-user">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-purple">📋</div> Riwayat Prediksi Saya</div>
+          <div class="page-sub">Data prediksi diri sendiri · Tidak dapat mencetak laporan</div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table class="dt">
+              <thead><tr><th>No</th><th>Tanggal</th><th>Usia</th><th>JK</th><th>TD Sis.</th><th>TD Dia.</th><th>BMI</th><th>Merokok</th><th>Hasil</th><th>Probabilitas</th></tr></thead>
+              <tbody id="tbody-ru"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STATISTIK ── -->
+      <div class="pview" id="page-statistik">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-amber">📊</div> Statistik</div>
+          <div class="page-sub">Ringkasan visual data hasil prediksi hipertensi</div>
+        </div>
+       <div class="metrics-row metrics-3">
+        <div class="mc" style="text-align:center;"><div class="mc-ico">👥</div><div class="mc-val" style="color:var(--accent);">10</div><div class="mc-lbl">Total Pasien</div></div>
+        <div class="mc" style="text-align:center;"><div class="mc-ico">🔴</div><div class="mc-val" style="color:var(--red);">4</div><div class="mc-lbl">Hipertensi</div></div>
+        <div class="mc" style="text-align:center;"><div class="mc-ico">🟢</div><div class="mc-val" style="color:var(--green);">6</div><div class="mc-lbl">Tidak Hipertensi</div></div>
+      </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div class="card">
+            <div class="ctitle"><div class="cti" style="background:#fffbeb;">🥧</div> Grafik Pie Distribusi</div>
+            <div style="display:flex;align-items:center;gap:20px;">
+              
+              <svg width="130" height="130" viewBox="0 0 130 130">
+                  <circle cx="65" cy="65" r="50" fill="none" stroke="#22c55e" stroke-width="30" stroke-dasharray="94 220" stroke-dashoffset="0" transform="rotate(-90 65 65)"/>
+                  <circle cx="65" cy="65" r="50" fill="none" stroke="#ef4444" stroke-width="30" stroke-dasharray="126 220" stroke-dashoffset="-94" transform="rotate(-90 65 65)"/>
+                  <circle cx="65" cy="65" r="22" fill="white"/>
+                  <text x="65" y="62" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial" fill="#0f172a">8</text>
+                  <text x="65" y="75" text-anchor="middle" font-size="9" font-family="Arial" fill="#94a3b8">pasien</text>
+              </svg>
+
+              <div style="font-size:12px;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="width:12px;height:12px;background:#ef4444;border-radius:3px;display:inline-block;"></span>Hipertensi: 5 (62.5%)</div>
+                <div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;background:#22c55e;border-radius:3px;display:inline-block;"></span>Tidak Hipertensi: 3 (37.5%)</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ctitle"><div class="cti" style="background:#fffbeb;">📈</div> Grafik Garis Tren Harian</div>
+            <div style="display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 4px;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;"><div style="display:flex;align-items:flex-end;gap:2px;height:80px;"><div style="width:12px;height:40px;background:#ef4444;border-radius:3px 3px 0 0;"></div><div style="width:12px;height:40px;background:#22c55e;border-radius:3px 3px 0 0;"></div></div><span style="font-size:9px;color:var(--text3);">01/06</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;"><div style="display:flex;align-items:flex-end;gap:2px;height:80px;"><div style="width:12px;height:60px;background:#ef4444;border-radius:3px 3px 0 0;"></div><div style="width:12px;height:20px;background:#22c55e;border-radius:3px 3px 0 0;"></div></div><span style="font-size:9px;color:var(--text3);">02/06</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;"><div style="display:flex;align-items:flex-end;gap:2px;height:80px;"><div style="width:12px;height:20px;background:#ef4444;border-radius:3px 3px 0 0;"></div><div style="width:12px;height:0px;background:#22c55e;border-radius:3px 3px 0 0;"></div></div><span style="font-size:9px;color:var(--text3);">03/06</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;"><div style="display:flex;align-items:flex-end;gap:2px;height:80px;"><div style="width:12px;height:20px;background:#ef4444;border-radius:3px 3px 0 0;"></div><div style="width:12px;height:20px;background:#22c55e;border-radius:3px 3px 0 0;"></div></div><span style="font-size:9px;color:var(--text3);">04/06</span></div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:8px;font-size:11px;">
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#ef4444;border-radius:2px;display:inline-block;"></span>Hipertensi</span>
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#22c55e;border-radius:2px;display:inline-block;"></span>Tidak Hipertensi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LAPORAN ── -->
+      <div class="pview" id="page-laporan">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-red">📄</div> Laporan Prediksi</div>
+          <div class="page-sub">Cetak laporan hasil prediksi seluruh pasien dalam format PDF</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;">
+          <div class="mc" style="text-align:center;"><div class="mc-ico">👥</div><div class="mc-val" style="color:var(--accent);">8</div><div class="mc-lbl">Total Pasien</div></div>
+          <div class="mc" style="text-align:center;"><div class="mc-ico">🔴</div><div class="mc-val" style="color:var(--red);">5</div><div class="mc-lbl">Hipertensi</div></div>
+          <div class="mc" style="text-align:center;"><div class="mc-ico">🟢</div><div class="mc-val" style="color:var(--green);">3</div><div class="mc-lbl">Tidak Hipertensi</div></div>
+        </div>
+        <button class="btn-pdf" style="margin-bottom:18px;padding:11px 22px;font-size:13px;" onclick="showToast('📄 Laporan PDF berhasil diunduh!')">📄 CETAK LAPORAN PDF</button>
+        <div class="card">
+          <div class="ctitle"><div class="cti" style="background:#fef2f2;">📋</div> Preview Data Terakhir</div>
+          <div class="tbl-wrap">
+            <table class="dt">
+              <thead><tr><th>No</th><th>Tanggal</th><th>Usia</th><th>JK</th><th>TD Sis.</th><th>TD Dia.</th><th>BMI</th><th>Hasil</th><th>Prob.</th></tr></thead>
+              <tbody id="tbody-lap"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── KELOLA AKUN ── -->
+      <div class="pview" id="page-kelola-akun">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-blue">👥</div> Kelola Akun User</div>
+          <div class="page-sub">Tambah, edit, dan hapus akun pengguna sistem</div>
+        </div>
+        <div class="card">
+         
+          <button class="btn-add" onclick="document.getElementById('addUserModal').classList.add('show')">+ Tambah Akun User</button>
+         
+          <div class="tbl-wrap">
+            <table class="dt">
+              <thead><tr><th>No</th><th>Username</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead>
+              
+              
+             <tbody>
+    <tr>
+        <td>1</td>
+        <td>admin</td>
+        <td><span class="pill-b">Admin</span></td>
+        <td><span class="pill-g">Aktif</span></td>
+        <td>
+            <button class="btn-edit" onclick="editUser('admin')">Edit</button>
+            <button class="btn-del" onclick="hapusUser('admin')">Hapus</button>
+        </td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>user</td>
+        <td><span class="pill-b" style="background:var(--purple-bg);color:var(--purple);">User</span></td>
+        <td><span class="pill-g">Aktif</span></td>
+        <td>
+            <button class="btn-edit" onclick="editUser('user')">Edit</button>
+            <button class="btn-del" onclick="hapusUser('user')">Hapus</button>
+        </td>
+    </tr>
+</tbody>
+            
+            
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PENGATURAN ── -->
+      <div class="pview" id="page-pengaturan">
+        <div class="page-hdr">
+          <div class="page-title"><div class="pti pti-blue">⚙️</div> Pengaturan</div>
+          <div class="page-sub">Informasi sistem dan ganti password akun Anda</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div class="card">
+            <div class="ctitle"><div class="cti" style="background:var(--accent-light);">🖥️</div> Informasi Sistem</div>
+            <ul class="info-list">
+              <li><span class="k">Nama Sistem</span><span class="v">Sistem Prediksi Hipertensi</span></li>
+              <li><span class="k">Metode</span><span class="v">ANN - MLP</span></li>
+              <li><span class="k">Arsitektur</span><span class="v">6→64→32→16→1</span></li>
+              <li><span class="k">Aktivasi</span><span class="v">ReLU + Sigmoid</span></li>
+              <li><span class="k">Akurasi</span><span class="v" style="color:var(--green);">98.49%</span></li>
+              <li><span class="k">Presisi</span><span class="v" style="color:var(--green);">99.30%</span></li>
+              <li><span class="k">Recall</span><span class="v" style="color:var(--green);">98.60%</span></li>
+              <li><span class="k">F1-Score</span><span class="v" style="color:var(--green);">98.95%</span></li>
+              <li><span class="k">Pengembang</span><span class="v">Mulyani · 2022573010026</span></li>
+              <li><span class="k">Institusi</span><span class="v">Politeknik Negeri Lhokseumawe</span></li>
+            </ul>
+          </div>
+          
+          
+        </div>
+      </div>
+
+    </div><!-- /content -->
+    <div class="footer">© 2026 · Sistem Informasi Prediksi Hipertensi · Politeknik Negeri Lhokseumawe · Mulyani (2022573010026)</div>
+  </div>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal" id="loModal">
+  <div class="mbox">
+    <div class="mico">🚪</div>
+    <div class="mtitle">Keluar dari Sistem?</div>
+    <div class="mdesc">Sesi Anda akan diakhiri dan kembali ke halaman login. Pastikan data telah tersimpan.</div>
+    <div class="mbtns">
+      <button class="mbtn-c" onclick="document.getElementById('loModal').classList.remove('show')">Batal</button>
+      <button class="mbtn-lo" onclick="doLogout()">Ya, Keluar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD USER MODAL -->
+<!-- ADD USER MODAL -->
+<div class="modal modal-form" id="addUserModal">
+    <div class="mbox">
+        <div class="mtitle" style="margin-bottom:16px;">➕ Tambah Akun User</div>
+        <div class="mform-g">
+            <label class="mform-l">Username</label>
+            <input class="mform-i" id="newUsername" type="text" placeholder="Masukkan username">
+        </div>
+        <div class="mform-g">
+            <label class="mform-l">Password</label>
+            <input class="mform-i" id="newPassword" type="password" placeholder="Masukkan password">
+        </div>
+        <div class="mform-g">
+            <label class="mform-l">Role</label>
+            <select class="mform-i" id="newRole">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <div class="mform-btns">
+            <button class="mform-cancel" onclick="document.getElementById('addUserModal').classList.remove('show')">Batal</button>
+            <button class="mform-save" onclick="tambahUser()">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+
+  let currentRole = 'admin';
+  let selectedRole = 'admin';
+
+
+// ============================================================
+// KELOLA AKUN USER
+// ============================================================
+
+// Edit User
+function editUser(username) {
+    if (username === 'admin') {
+        showToast('⚠️ Tidak dapat mengedit akun admin!');
+        return;
+    }
+    showToast(`✏️ Edit akun ${username}`);
+    // Di sini nanti bisa ditambahkan form edit
+}
+
+// Hapus User
+function hapusUser(username) {
+    if (username === 'admin') {
+        showToast('⚠️ Tidak dapat menghapus akun admin!');
+        return;
+    }
+    if (confirm(`Yakin ingin menghapus akun "${username}"?`)) {
+        fetch(`http://localhost:5000/api/users/${username}`, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast(`🗑️ ${data.message}`);
+                loadUsers();
+            } else {
+                showToast('❌ ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('❌ Gagal menghapus user!');
+        });
+    }
+}
+
+// Tambah User
+function tambahUser() {
+    const username = document.getElementById('newUsername').value;
+    const password = document.getElementById('newPassword').value;
+    const role = document.getElementById('newRole').value;
+    
+    if (!username || !password) {
+        showToast('⚠️ Harap isi username dan password!');
+        return;
+    }
+    
+    // Kirim ke backend
+    fetch('http://localhost:5000/api/users', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password,
+            role: role
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast(`✅ ${data.message}`);
+            document.getElementById('addUserModal').classList.remove('show');
+            // Reset form
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            // Refresh daftar user
+            loadUsers();
+        } else {
+            showToast('❌ ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('❌ Gagal menambahkan user!');
+    });
+}
+
+
+// ============================================================
+// LOAD DAFTAR USER
+// ============================================================
+function loadUsers() {
+    fetch('http://localhost:5000/api/users')
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.querySelector('#page-kelola-akun .dt tbody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            data.forEach((user, index) => {
+                const isAdmin = user.role === 'admin';
+                const roleClass = isAdmin ? 'pill-b' : 'pill-b';
+                const roleStyle = isAdmin ? '' : 'style="background:var(--purple-bg);color:var(--purple);"';
+                
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${user.username}</td>
+                        <td><span class="${roleClass}" ${roleStyle}>${user.role === 'admin' ? 'Admin' : 'User'}</span></td>
+                        <td><span class="pill-g">Aktif</span></td>
+                        <td>
+                            <button class="btn-edit" onclick="editUser('${user.username}')">Edit</button>
+                            <button class="btn-del" onclick="hapusUser('${user.username}')">Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+}
+
+
+// ============================================================
+// LOAD STATISTIK DARI DATABASE
+// ============================================================
+async function loadStats() {
+    try {
+        const response = await fetch('http://localhost:5000/api/stats');
+        const data = await response.json();
+        
+        if (response.ok) {
+            console.log('📊 Data statistik:', data);
+            
+            const total = data.total;
+            const positif = data.positif;
+            const negatif = data.negatif;
+            
+            // 1. Update angka statistik (Total, Hipertensi, Tidak)
+            const elements = document.querySelectorAll('#page-statistik .mc-val');
+            if (elements.length >= 3) {
+                elements[0].textContent = total;
+                elements[1].textContent = positif;
+                elements[2].textContent = negatif;
+            }
+            
+            // 2. Update Grafik Pie - teks di tengah (angka total)
+            const pieText = document.querySelector('#page-statistik svg text:first-of-type');
+            if (pieText) pieText.textContent = total;
+            
+            // 3. Update Grafik Pie - label di bawah
+            const pieLabels = document.querySelectorAll('#page-statistik .pie-label');
+            if (pieLabels.length >= 2) {
+                pieLabels[0].textContent = `Hipertensi: ${positif} (${(positif/total*100).toFixed(1)}%)`;
+                pieLabels[1].textContent = `Tidak Hipertensi: ${negatif} (${(negatif/total*100).toFixed(1)}%)`;
+            }
+            
+            console.log('✅ Statistik dan grafik updated!');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+  // ============================================================
+// FUNGSI LOAD RIWAYAT DARI DATABASE
+// ============================================================
+
+async function loadHistoryFromDB() {
+    try {
+        // Tentukan role untuk filter
+        const role = currentRole === 'admin' ? 'all' : 'user';
+        const response = await fetch(`http://localhost:5000/api/history?role=${role}`);
+        const data = await response.json();
+        
+        if (response.ok) {
+            if (currentRole === 'admin') {
+                renderHistoryTable(data, 'tbody-ra');
+            } else {
+                renderHistoryTable(data, 'tbody-ru');
+            }
+        } else {
+            console.error('Gagal load history:', data);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+
+function renderHistoryTable(data, tbodyId) {
+    const tbody = document.getElementById(tbodyId);
+    if (!tbody) return;
+    
+    tbody.innerHTML = '';
+    if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;">Belum ada data prediksi</td></tr>`;
+        return;
+    }
+    
+    data.forEach((d, i) => {
+        const isH = d.hasil === 'Positif';
+        const tanggal = d.created_at ? new Date(d.created_at).toLocaleDateString('id-ID') : '-';
+        const prob = (d.probabilitas * 100).toFixed(2);
+        const jk = d.jenis_kelamin === 1 ? 'L' : 'P';
+        const rokok = d.kebiasaan_merokok === 1 ? 'Ya' : 'Tidak';
+        const bmi = d.gula_darah ? d.gula_darah.toFixed(1) : '-';
+        const id = d.id;  // ← PASTIKAN INI ADA!
+        
+        tbody.innerHTML += `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${tanggal}</td>
+                <td>${d.umur}</td>
+                <td>${jk}</td>
+                <td>${d.tekanan_darah}</td>
+                <td>${d.kolesterol}</td>
+                <td>${bmi}</td>
+                <td>${rokok}</td>
+                <td><span class="${isH ? 'pill-r' : 'pill-g'}">${d.hasil}</span></td>
+                <td>${prob}%</td>
+                <td>
+                    <button class="btn-pdf-small" onclick="downloadPDFById(${id})" title="Cetak PDF">
+                        📄 PDF
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+}
+const now = new Date();
+document.getElementById('tdate').textContent = now.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+
+const userHistory = [
+  {tgl:'01/06/2025',usia:35,jk:'L',sis:120,dia:80,bmi:22.5,rokok:'Tidak',hasil:'TIDAK HIPERTENSI',prob:3.2},
+];
+
+function renderTbl(tbodyId, data){
+  const tbody = document.getElementById(tbodyId);
+  if(!tbody) return;
+  tbody.innerHTML='';
+  data.forEach((d,i)=>{
+    const isH=d.hasil==='HIPERTENSI';
+    tbody.innerHTML+=`<tr><td>${i+1}</td><td>${d.tgl}</td><td>${d.usia}</td><td>${d.jk}</td><td>${d.sis}</td><td>${d.dia}</td><td>${d.bmi}</td><td>${d.rokok}</td><td><span class="${isH?'pill-r':'pill-g'}">${d.hasil}</span></td><td>${d.prob.toFixed(2)}%</td></tr>`;
+  });
+}
+
+function renderLap(){
+  const tbody=document.getElementById('tbody-lap');
+  if(!tbody)return;
+  tbody.innerHTML='';
+  sampleData.forEach((d,i)=>{
+    const isH=d.hasil==='HIPERTENSI';
+    tbody.innerHTML+=`<tr><td>${i+1}</td><td>${d.tgl}</td><td>${d.usia}</td><td>${d.jk}</td><td>${d.sis}</td><td>${d.dia}</td><td>${d.bmi}</td><td><span class="${isH?'pill-r':'pill-g'}">${d.hasil}</span></td><td>${d.prob.toFixed(2)}%</td></tr>`;
+  });
+}
+
+
+function filterTbl(id, f, el){
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    
+    // Ambil data dari database
+    fetch('http://localhost:5000/api/history')
+        .then(response => response.json())
+        .then(data => {
+            let filteredData = data;
+            if (f === 'hipertensi') {
+                filteredData = data.filter(d => d.hasil === 'Positif');
+            } else if (f === 'tidak') {
+                filteredData = data.filter(d => d.hasil === 'Tidak Positif');
+            }
+            renderHistoryTable(filteredData, 'tbody-ra');
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('❌ Gagal memuat data!');
+        });
+}
+
+function showToast(msg,dur=2500){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+// ============================================================
+// FUNGSI SET ROLE
+// ============================================================
+function setRole(r) {
+    selectedRole = r;
+    document.getElementById('role-admin').classList.toggle('active', r === 'admin');
+    document.getElementById('role-user').classList.toggle('active', r === 'user');
+    document.getElementById('uIn').value = r === 'admin' ? 'admin' : 'user';
+    document.getElementById('pIn').value = r === 'admin' ? 'admin123' : 'user123';
+}
+
+function buildSidebar(role){
+  const nav=document.getElementById('sidebarNav');
+  if(role==='admin'){
+    nav.innerHTML=`
+      <div class="sb-sec">Menu Utama</div>
+      <div class="si active" id="nav-dashboard-admin" onclick="goPage('dashboard-admin')"><span class="si-ico">🏠</span> Dashboard</div>
+      <div class="si" id="nav-prediksi-admin" onclick="goPage('prediksi-admin')"><span class="si-ico">📝</span> Prediksi Hipertensi</div>
+      <div class="si" id="nav-riwayat-admin" onclick="goPage('riwayat-admin')"><span class="si-ico">📋</span> Riwayat Prediksi</div>
+      <div class="si" id="nav-statistik" onclick="goPage('statistik')"><span class="si-ico">📊</span> Statistik</div>
+      <div class="sb-sec">Kelola</div>
+      <div class="si" id="nav-kelola-akun" onclick="goPage('kelola-akun')"><span class="si-ico">👥</span> Kelola Akun User</div>
+      <div class="si" id="nav-pengaturan" onclick="goPage('pengaturan')"><span class="si-ico">⚙️</span> Pengaturan</div>`;
+  } else {
+    nav.innerHTML=`
+      <div class="sb-sec">Menu Utama</div>
+      <div class="si active" id="nav-dashboard-user" onclick="goPage('dashboard-user')"><span class="si-ico">🏠</span> Dashboard</div>
+      <div class="si" id="nav-prediksi-user" onclick="goPage('prediksi-user')"><span class="si-ico">📝</span> Prediksi Diri Sendiri</div>
+      <div class="si" id="nav-riwayat-user" onclick="goPage('riwayat-user')"><span class="si-ico">📋</span> Riwayat Prediksi Saya</div>
+      <div class="sb-sec">Akun</div>
+      <div class="si" id="nav-pengaturan" onclick="goPage('pengaturan')"><span class="si-ico">⚙️</span> Pengaturan</div>`;
+  }
+}
+
+// ============================================================
+// FUNGSI LOGIN
+// ============================================================
+function doLogin() {
+    const u = document.getElementById('uIn').value;
+    const p = document.getElementById('pIn').value;
+    const err = document.getElementById('loginErr');
+    const isAdmin = (u === 'admin' && p === 'admin123');
+    const isUser = (u === 'user' && p === 'user123');
+    
+    if (isAdmin || isUser) {
+        currentRole = isAdmin ? 'admin' : 'user';
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'flex';
+        buildSidebar(currentRole);
+        const dash = currentRole === 'admin' ? 'dashboard-admin' : 'dashboard-user';
+        document.querySelectorAll('.pview').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + dash).classList.add('active');
+        document.getElementById('sbAv').textContent = currentRole === 'admin' ? 'AD' : 'US';
+        document.getElementById('sbAv').style.background = currentRole === 'admin' ? '#2563eb' : '#7c3aed';
+        document.getElementById('sbName').textContent = currentRole === 'admin' ? 'Admin' : 'User';
+        document.getElementById('sbRole').textContent = currentRole === 'admin' ? 'Administrator' : 'Pengguna';
+        document.getElementById('roleBadge').textContent = currentRole === 'admin' ? 'Admin' : 'User';
+        document.getElementById('roleBadge').className = 'role-badge ' + (currentRole === 'admin' ? 'role-admin' : 'role-user');
+        document.getElementById('breadcrumb').textContent = 'Dashboard';
+        err.style.display = 'none';
+        showToast('✅ Selamat datang, ' + (currentRole === 'admin' ? 'Admin' : 'User') + '!');
+        
+        // ============================================================
+        // LOAD STATISTIK SAAT LOGIN
+        // ============================================================
+        loadStats();
+        loadUsers();
+        // ============================================================
+        
+    } else {
+        err.style.display = 'block';
+    }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+function doLogout(){
+  document.getElementById('loModal').classList.remove('show');
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('loginPage').style.display='flex';
+  document.querySelectorAll('[id^="result-"]').forEach(r=>r.style.display='none');
+  showToast('👋 Berhasil keluar dari sistem.');
+}
+
+const pageLabels={
+  'dashboard-admin':'Dashboard','dashboard-user':'Dashboard',
+  'prediksi-admin':'Prediksi Hipertensi','prediksi-user':'Prediksi Diri Sendiri',
+  'riwayat-admin':'Riwayat Prediksi','riwayat-user':'Riwayat Prediksi Saya',
+  'statistik':'Statistik','laporan':'Laporan','kelola-akun':'Kelola Akun User',
+  'pengaturan':'Pengaturan'
+};
+
+function goPage(id){
+    document.querySelectorAll('.pview').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.si').forEach(s => s.classList.remove('active'));
+    const pg = document.getElementById('page-' + id);
+    if(pg) pg.classList.add('active');
+    const nav = document.getElementById('nav-' + id);
+    if(nav) nav.classList.add('active');
+    document.getElementById('breadcrumb').textContent = pageLabels[id] || id;
+    
+    // Jika halaman riwayat, load dari database
+    if (id === 'riwayat-admin' || id === 'riwayat-user') {
+        loadHistoryFromDB();
+    }
+    
+    // Jika halaman statistik, load dari database
+    if (id === 'statistik') {
+        loadStats();
+    }
+}
+  // ============================================
+  // TAMBAHKAN KODE INI UNTUK LOAD RIWAYAT
+  // ============================================
+  if (id === 'riwayat-admin' || id === 'riwayat-user') {
+      loadHistoryFromDB();
+  }
+
+
+function doPrediksi(who) {
+    const pre = who === 'admin' ? 'a' : 'u';
+    
+    // Ambil nilai dari form
+    const usia = parseInt(document.getElementById(pre + '-usia').value) || 0;
+    const jk = document.getElementById(pre + '-jk').value;
+    const sis = parseInt(document.getElementById(pre + '-sis').value) || 0;
+    const dia = parseInt(document.getElementById(pre + '-dia').value) || 0;
+    const bmi = parseFloat(document.getElementById(pre + '-bmi').value) || 0;
+    const rokok = document.getElementById(pre + '-rokok').value;
+
+    // Validasi
+    if (!usia || !sis || !dia || !bmi) {
+        showToast('⚠️ Harap lengkapi semua data!');
+        return;
+    }
+
+    if (jk === '' || jk === null || isNaN(jk)) {
+        showToast('⚠️ Harap pilih Jenis Kelamin!');
+        return;
+    }
+
+    if (rokok === '' || rokok === null || isNaN(rokok)) {
+        showToast('⚠️ Harap pilih Kebiasaan Merokok!');
+        return;
+    }
+
+    // Konversi ke integer (DEFINISIKAN DI SINI!)
+    const jk_int = parseInt(jk);
+    const rokok_int = parseInt(rokok);
+
+    const area = document.getElementById('result-' + who);
+    area.innerHTML = `<div style="text-align:center;padding:20px;">⏳ Memproses prediksi...</div>`;
+    area.style.display = 'block';
+
+    fetch('http://localhost:5000/api/predict', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            umur: usia,
+            jenis_kelamin: jk_int,
+            tekanan_darah: sis,
+            kolesterol: dia,
+            gula_darah: bmi,
+            berat_badan: bmi,
+            tinggi_badan: jk_int,
+            kebiasaan_merokok: rokok_int,
+            role: who,
+            features: [usia, jk_int, sis, dia, bmi, rokok_int]
+        })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Server error: ' + response.status);
+        }
+        return response.json();
+    })
+    .then(result => {
+        if (result.success) {
+            const isH = result.prediction === 'Positif';
+            const jkL = jk_int === 1 ? 'Laki-laki' : 'Perempuan';
+            const rokL = rokok_int === 1 ? 'Merokok' : 'Tidak Merokok';
+            const probPercent = (result.probability * 100).toFixed(2);
+            
+            area.innerHTML = isH ? `
+            <div class="res-h">
+                <div><div class="res-badge-r">⚠️ HASIL: HIPERTENSI</div></div>
+                <div class="res-prob">Probabilitas: <strong>${probPercent}%</strong></div>
+                <div class="res-rec"><b>Rekomendasi</b>Segera konsultasikan ke dokter spesialis jantung atau penyakit dalam.<br>Kurangi asupan garam dan makanan berlemak.<br>Lakukan olahraga ringan minimal 30 menit per hari.<br>${rokok_int === 1 ? 'Hentikan kebiasaan merokok.<br>' : ''}Pantau tekanan darah secara berkala.</div>
+                <div class="res-dgrid">
+                    <div class="rdi"><div class="rdil">Usia</div><div class="rdiv">${usia} tahun</div></div>
+                    <div class="rdi"><div class="rdil">Jenis Kelamin</div><div class="rdiv">${jkL}</div></div>
+                    <div class="rdi"><div class="rdil">Tekanan Darah</div><div class="rdiv">${sis}/${dia} mmHg</div></div>
+                    <div class="rdi"><div class="rdil">BMI</div><div class="rdiv">${bmi} kg/m²</div></div>
+                    <div class="rdi"><div class="rdil">Merokok</div><div class="rdiv">${rokL}</div></div>
+                    <div class="rdi"><div class="rdil">Akurasi Model</div><div class="rdiv">98.49%</div></div>
+                </div>
+            </div>` : `
+            <div class="res-n">
+                <div><div class="res-badge-g">✅ HASIL: TIDAK HIPERTENSI</div></div>
+                <div class="res-prob">Probabilitas Hipertensi: <strong>${probPercent}%</strong></div>
+                <div class="res-rec"><b>Rekomendasi</b>Pertahankan gaya hidup sehat dan pola makan seimbang.<br>Lanjutkan rutinitas olahraga minimal 30 menit per hari.<br>Lakukan pemeriksaan tekanan darah secara berkala.<br>Jaga berat badan ideal dan hindari stres berlebih.</div>
+                <div class="res-dgrid">
+                    <div class="rdi"><div class="rdil">Usia</div><div class="rdiv">${usia} tahun</div></div>
+                    <div class="rdi"><div class="rdil">Jenis Kelamin</div><div class="rdiv">${jkL}</div></div>
+                    <div class="rdi"><div class="rdil">Tekanan Darah</div><div class="rdiv">${sis}/${dia} mmHg</div></div>
+                    <div class="rdi"><div class="rdil">BMI</div><div class="rdiv">${bmi} kg/m²</div></div>
+                    <div class="rdi"><div class="rdil">Merokok</div><div class="rdiv">${rokL}</div></div>
+                    <div class="rdi"><div class="rdil">Akurasi Model</div><div class="rdiv">98.49%</div></div>
+                </div>
+            </div>`;
+            
+            showToast(isH ? '⚠️ Terdeteksi Hipertensi!' : '✅ Tidak Terdeteksi Hipertensi');
+        } else {
+            area.innerHTML = `<div style="text-align:center;padding:20px;color:red;">❌ Error: ${result.error}</div>`;
+            showToast('❌ Error: ' + result.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        area.innerHTML = `<div style="text-align:center;padding:20px;color:red;">❌ Gagal terhubung ke server backend!<br><br>Pastikan:<br>1. backend_api.py berjalan di http://localhost:5000<br>2. Tidak ada error di terminal backend<br><br>Error: ${error.message}</div>`;
+        showToast('❌ Gagal terhubung ke server!');
+    });
+}
+
+  
+
+// ============================================================
+// DOWNLOAD PDF PER ID
+// ============================================================
+function downloadPDFById(id) {
+    showToast('📄 Sedang menyiapkan laporan...');
+    
+    fetch(`http://localhost:5000/api/download-laporan/${id}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Gagal download');
+            }
+            return response.blob();
+        })
+        .then(blob => {
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `laporan_hipertensi_${id}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            window.URL.revokeObjectURL(url);
+            showToast(`✅ Laporan PDF ID ${id} berhasil diunduh!`);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('❌ Gagal mengunduh laporan!');
+        });
+}
+
+</script>
+</body>
+</html>
