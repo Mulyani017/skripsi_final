@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """
-predict_risk_with_bp.py
-Inference model hipertensi DENGAN tekanan darah sebagai fitur input.
-
-Usage:
-    python predict_risk_with_bp.py --usia 55 --jenis_kelamin LK \
-        --sistolik 146 --diastolik 76 --bmi 24.5 --merokok 0
+predict_single.py
+Inference untuk model tunggal prediksi hipertensi.
+Menggunakan semua fitur: demografi, gaya hidup, tekanan darah + fitur turunan.
 """
 import argparse
 import json
@@ -13,13 +10,13 @@ import os
 import joblib
 import pandas as pd
 
-MODEL_PATH = 'models/risk_model_with_bp.joblib'
-METADATA_PATH = 'models/risk_model_with_bp_metadata.json'
+MODEL_PATH = 'models/single_risk_model.joblib'
+METADATA_PATH = 'models/single_risk_model_metadata.json'
 
 
 def load_model():
     if not os.path.exists(MODEL_PATH):
-        raise FileNotFoundError(f"Model tidak ditemukan: {MODEL_PATH}. Jalankan train_risk_model_with_bp.py dulu.")
+        raise FileNotFoundError(f"Model tidak ditemukan: {MODEL_PATH}. Jalankan train_single_model.py dulu.")
     model = joblib.load(MODEL_PATH)
     with open(METADATA_PATH, 'r') as f:
         metadata = json.load(f)
@@ -53,6 +50,28 @@ def validate_input(data):
         raise ValueError("; ".join(errors))
 
 
+def bp_category(sys, dia):
+    if sys >= 180 or dia >= 120:
+        return 'Krisis hipertensi'
+    elif sys >= 140 or dia >= 90:
+        return 'Hipertensi'
+    elif sys >= 130 or dia >= 80:
+        return 'Hipertensi tahap 1'
+    elif sys >= 120 and dia < 80:
+        return 'Elevasi'
+    else:
+        return 'Normal'
+
+
+def risk_band(prob):
+    if prob < 0.25:
+        return 'Rendah'
+    elif prob < 0.60:
+        return 'Sedang'
+    else:
+        return 'Tinggi'
+
+
 def predict(model, data, threshold):
     df = pd.DataFrame([data])
     proba = model.predict_proba(df)[:, 1]
@@ -61,19 +80,21 @@ def predict(model, data, threshold):
         'prob_hipertensi': float(proba[0]),
         'pred_label': int(pred[0]),
         'pred_text': 'Hipertensi' if pred[0] == 1 else 'Tidak Hipertensi',
+        'risk_band': risk_band(prob=proba[0]),
+        'bp_category': bp_category(data['tekanan_darah_sistolik'], data['tekanan_darah_diastolik']),
         'threshold': threshold,
         'input': data
     }
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Prediksi hipertensi dengan tekanan darah')
-    parser.add_argument('--usia', type=float, required=True)
-    parser.add_argument('--jenis_kelamin', type=str, required=True)
-    parser.add_argument('--sistolik', '--tekanan_darah_sistolik', dest='tekanan_darah_sistolik', type=float, required=True)
-    parser.add_argument('--diastolik', '--tekanan_darah_diastolik', dest='tekanan_darah_diastolik', type=float, required=True)
-    parser.add_argument('--bmi', '--indeks_masa_tubuh', dest='indeks_masa_tubuh', type=str, required=True)
-    parser.add_argument('--merokok', '--kebiasaan_merokok', dest='kebiasaan_merokok', type=str, required=True)
+    parser = argparse.ArgumentParser(description='Prediksi hipertensi - model tunggal')
+    parser.add_argument('--usia', type=float, default=None)
+    parser.add_argument('--jenis_kelamin', type=str, default=None)
+    parser.add_argument('--sistolik', '--tekanan_darah_sistolik', dest='tekanan_darah_sistolik', type=float, default=None)
+    parser.add_argument('--diastolik', '--tekanan_darah_diastolik', dest='tekanan_darah_diastolik', type=float, default=None)
+    parser.add_argument('--bmi', '--indeks_masa_tubuh', dest='indeks_masa_tubuh', type=str, default=None)
+    parser.add_argument('--merokok', '--kebiasaan_merokok', dest='kebiasaan_merokok', type=str, default=None)
     parser.add_argument('--threshold', type=float, default=None)
     parser.add_argument('--json', type=str, default=None)
     args = parser.parse_args()
@@ -81,6 +102,16 @@ def main():
     if args.json:
         data = json.loads(args.json)
     else:
+        required = {
+            'usia': args.usia, 'jenis_kelamin': args.jenis_kelamin,
+            'tekanan_darah_sistolik': args.tekanan_darah_sistolik,
+            'tekanan_darah_diastolik': args.tekanan_darah_diastolik,
+            'indeks_masa_tubuh': args.indeks_masa_tubuh,
+            'kebiasaan_merokok': args.kebiasaan_merokok
+        }
+        missing = [k for k, v in required.items() if v is None]
+        if missing:
+            parser.error(f"Missing required arguments: {', '.join(missing)}")
         data = {
             'usia': args.usia,
             'jenis_kelamin': args.jenis_kelamin,
